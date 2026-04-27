@@ -1,0 +1,132 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 ;   /* 左右自动居中（核心！） */
+    padding: 0;  
+    font-family: Arial, sans-serif;  
+    background-color: #e8e9d9; /* 金色背景 */ 
+    color: #333;     /* 正文颜色 */
+}
+
+/* 顶部 header */
+.header {
+    height: 100px;
+   width: 100%;
+    background-color: #6c9e5c; /* 浅绿色头部背景 */ 
+    box-shadow: 0 2px 4px rgb(250, 249, 249); /* 添加阴影增加层次感 */   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    width: 105px;  
+    height: auto; /* 自动调整高度 */
+    border-radius: 15px; /* 圆角增加美观 */  
+    object-fit: cover;
+}
+
+/*导航标题字体设置*/
+.nav-link{
+    font-family: "微软雅黑", "PingFang SC", sans-serif;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #efefef;
+    font-size: 18px;
+}
+
+
+/* 二级导航栏 lister */
+.lister {
+    height: 60px; /* 要求高80px */
+    width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: #779956; /* 亮绿色背景 */
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.lister a {
+    text-decoration: none;
+    color: #fff; /* 字体颜色白色 */
+    font-size: 14px; /* 黑体20px */
+    font-weight: bold;
+}
+
+.section-title {
+    background-color: #aed686;
+    height: 40px;
+    width: 350px;      /* 加宽一点更美观 */
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 40px;  /* 文字垂直居中 */
+    border-radius: 10px;
+    margin: 0 auto 10px; /* 居中 + 底部间距 */
+    text-align: center;
+}
+
+.section {
+    padding: 20px;
+    background-color: #fff; /* 白色背景增加层次感 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+    margin: 20px auto;
+    border-radius: 10px;
+    width: 90%; /* 设置内容区宽度适应浏览器 */
+}
+
+.section-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.photo {
+    position: relative;
+    width: 22%;
+    margin: 10px 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+    transition: transform 0.3s ease;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.photo-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 10px 10px;
+}
+
+.photo:hover .person-info {
+    opacity: 1;
+}
+
+footer {
+    background-color: rgba(174, 235, 179, 0.8);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0; /* 增加padding以适应内容 */
+    width: 100%;
+}

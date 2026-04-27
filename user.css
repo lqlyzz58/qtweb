@@ -1,0 +1,162 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 ;   /* 左右自动居中（核心！） */
+    padding: 0;  
+    font-family: Arial, sans-serif;  
+    background-color: #e8e9d9; /* 金色背景 */ 
+    color: #333;     /* 正文颜色 */
+    font-family: "微软雅黑", "PingFang SC", sans-serif;
+    
+}
+
+/* 顶部 header */
+.header {
+    height: 100px;
+    width: 100%;
+    background-color: #6c9e5c; /* 浅绿色头部背景 */ 
+    box-shadow: 0 2px 4px rgb(250, 249, 249); /* 添加阴影增加层次感 */   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    width: 105px;  
+    height: auto; /* 自动调整高度 */
+    border-radius: 15px; /* 圆角增加美观 */  
+    object-fit: cover;
+}
+
+/*导航标题字体设置*/
+.nav-link{
+    font-family: "微软雅黑", "PingFang SC", sans-serif;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #efefef;
+    font-size: 18px;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* 主体三栏布局 */
+.main-container {
+    display: flex;
+    width: 1500px;
+    margin: 20px auto;
+    min-height: calc(100vh - 350px);
+}
+
+
+/* 中间主体区域布局 */
+.container {
+    margin-left: 100px;
+    margin-right: 100px;
+    width: 1500px;
+    height: auto; /* 自动调整高度 */
+    text-align: center;
+
+}
+
+/*土地的回答-大照片*/
+.photo img {
+    width: 1500px;
+    height: autopx;;
+    display: block;       /* 图片居中 */
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* program区域：节目介绍内容样式 */
+.program {
+    font-size: 16px;
+    padding: 15px; /* 稍微加大内边距，内容不贴边更美观 */
+    background-color: #fff;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    margin: 10px auto;
+    border-radius: 10px;
+    width: 100%;
+    height: 550px;
+    line-height: 1.7;
+}
+
+/* 正文文字：左对齐 + 首行缩进两格 */
+.program p {
+    font-family: "SimSun", "宋体", serif;
+    text-align: left;
+    text-indent: 2em;
+    margin: 0 0 12px 0;
+}
+
+/*标题：居中对齐，不缩进 */
+.program h1,
+.program h2,
+.program h3 {
+    text-align: center;
+    text-indent: 0; /* 标题不缩进 */
+    margin: 10px 0;
+}
+
+/* 图片：居中显示 */
+.program img {
+    display: block;       /* 图片居中 */
+    margin: 10px auto;     /* 水平居中 */
+    max-width: 100%;
+    border-radius: 5px;
+    transition: transform 0.8s ease;
+}
+
+/* 图片:悬浮放大效果 */
+.program img:hover {
+    transform: scale(1.05);
+}
+
+
+/* 视频总容器：实现两个视频横向并排 */
+.video-container {
+  display: flex;
+  gap: 30px; /* 视频之间的间距 */
+  justify-content: center; /* 整体居中 */
+  margin: 40px 0;
+  flex-wrap: wrap; /* 小屏幕自动换行，适配手机 */
+}
+
+/* 单个视频卡片 */
+.video-player {
+  flex: 1; /* 平均分配宽度 */
+  min-width: 300px; /* 最小宽度，防止挤太小 */
+  text-align: center;
+}
+
+.video-player h2 {
+  margin-bottom: 15px; /* 标题和视频的间距 */
+  font-size: 20px;
+  color: #333;
+}
+
+.video-player video {
+  width: 100%; /* 填满卡片宽度 */
+  border-radius: 10px;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* 轻微阴影，更美观 */
+}
+
+/* 底部 footer 高度100px */
+.footer {
+    background-color: rgba(125, 220, 139, 0.8);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0; /* 增加padding以适应内容 */
+    width: 100%;
+}

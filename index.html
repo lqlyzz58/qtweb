@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="/qtweb/index.css">
+    <!-- 二维码生成库（必须有） -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+</head>
+
+<body>
+    <!-- 顶部导航栏 Header -->
+     <header class="header">
+       <img src="pages/logo.jpg" alt="Logo" class="logo"> <!-- 替换为您的logo图片URL -->  
+            <a href="main.html" class="nav-link">首页</a> 
+            <a href="hdmstory.html" class="nav-link">勤天农学手册</a>    
+            <a href="farming.html" class="nav-link">勤天助农录</a>
+            <a href="impact.html" class="nav-link">影响与回响</a>  
+            <a href="messageboard.html" class="nav-link">土地的对话</a>  
+            
+      <div class="avatar-box" onclick="location.href='user.html'">
+        <img src="pages/十个勤天徽章.jpg" class="avatar">
+    </div>
+    </header>
+
+     <!-- 主页面背景 -->
+    <div class="main-page">
+        <div class="bg-img"></div>
+    </div>
+        <!-- 1. 密码登录弹窗 -->
+    <div class="modal" id="pwdLoginModal">
+        <div class="close-btn" onclick="backToIndex()">×</div>
+        <h1 class="pop-title">用户登陆</h1>
+        <div class="tab-wrap">
+            <span class="tab active" onclick="switchPwdLogin()">密码登陆</span>
+            <span class="tab" onclick="showCodeLogin()">验证码登陆</span>
+        </div>
+
+        <div class="form-box">
+            <div class="form-row">
+                <label>账号</label>
+                <input type="text" placeholder="请输入账号">
+            </div>
+            <div class="form-row">
+                <label>密码</label>
+                <input type="password" placeholder="请输入密码">
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="login-btn" onclick="loginCheck()">登陆</button>
+            <button class="reg-btn" onclick="showRegister()">注册</button>
+        </div>
+
+        <div class="check-row">
+            <label><input type="checkbox"> 记住用户名</label>
+            <label><input type="checkbox"> 下次自动登陆</label>
+            <a href="javascript:showFindPwd()" class="forget-pwd">忘记密码</a>
+        </div>
+
+        <p class="other-title">其他登陆方式</p>
+        <div class="third-login-row">
+            <div class="third-icon" onclick="showWechatQr()">
+                <img src="index/微信.jpg" class="sign" alt="微信">
+            </div>
+            <div class="third-icon" onclick="showQqQr()">
+                <img src="index/QQ.jpg" class="sign" alt="QQ">
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 验证码登录弹窗 -->
+    <div class="modal" id="codeLoginModal" style="display:none;">
+        <div class="close-btn" onclick="backToIndex()">×</div>
+        <h1 class="pop-title">用户登陆</h1>
+        <div class="tab-wrap">
+            <span class="tab" onclick="switchPwdLogin()">密码登陆</span>
+            <span class="tab active">验证码登陆</span>
+        </div>
+
+        <div class="form-box">
+            <div class="form-row">
+                <label>电话号码</label>
+                <span class="country-tag">+86</span>
+                <input id="phoneInput" type="tel" placeholder="手机号码">
+                <button id="getCodeBtn" class="get-code-btn" onclick="openVerifyPop()">获取验证码</button>
+            </div>
+            <div class="form-row">
+                <label>验证码</label>
+                <input id="codeInput" type="text" placeholder="请输入验证码">
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="login-btn">登陆</button>
+            <button class="reg-btn" onclick="showRegister()">注册</button>
+        </div>
+
+        <div class="check-row">
+            <label><input type="checkbox"> 记住用户名</label>
+            <label><input type="checkbox"> 下次自动登陆</label>
+            <a href="javascript:showFindPwd()" class="forget-pwd">忘记密码</a>
+        </div>
+    </div>
+
+    <!-- 3. 注册弹窗 -->
+    <div class="modal" id="registerModal" style="display:none;">
+        <div class="close-btn" onclick="backToIndex()">×</div>
+        <h1 class="pop-title">用户注册</h1>
+
+        <div class="form-box">
+            <div class="form-row">
+                <label>账号</label>
+                <input id="regUsername" type="text" placeholder="6-32位，字母+数字">
+            </div>
+            <div class="form-row">
+                <label>电话号码</label>
+                <span class="country-tag">+86</span>
+                <input id="regPhone" type="tel" placeholder="手机号">
+                <button id="regGetCodeBtn" class="get-code-btn" onclick="openRegVerifyPop()">获取验证码</button>
+            </div>
+            <div class="form-row">
+                <label>验证码</label>
+                <input id="regCode" type="text" placeholder="验证码">
+            </div>
+            <div class="form-row">
+                <label>设置密码</label>
+                <input id="regPwd" type="password" placeholder="8位：大写+小写+数字">
+            </div>
+            <div class="form-row">
+                <label>确认密码</label>
+                <input id="regPwd2" type="password" placeholder="再次输入密码">
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="reg-btn" onclick="doRegister()">立即注册</button>
+            <button class="login-btn" onclick="backToLogin()">返回登录</button>
+        </div>
+    </div>
+  <div class="login-box">
+    <h2 class="title">扫码登录</h2>
+    <div class="qr-btn-group">
+      <button class="qr-btn" onclick="showWechatQr()">微信扫码</button>
+      <button class="qr-btn" onclick="showQqQr()">QQ扫码</button>
+    </div>
+  </div>
+   <!-- 4. 微信扫码登录 -->
+<div id="wechatModal" class="modal" style="display:none;">
+    <div class="close-btn" onclick="closeAllPop()">×</div>
+    <h1 class="pop-title">微信登录</h1>
+    <div class="qr-wrap">
+        <!-- 这里才是二维码真正的容器 -->
+        <div id="wechatQrBox" class="qr-code-box"></div>
+        <p>打开微信扫码</p>
+    </div>
+    <button class="back-to-login-btn" onclick="backToLogin()">返回用户登录</button>
+</div>
+
+    <!-- 5. QQ扫码登录 -->
+   <div id="qqModal" class="modal" style="display:none;">
+    <div class="close-btn" onclick="closeAllPop()">×</div>
+    <h1 class="pop-title">QQ登录</h1>
+    <div class="qr-wrap">
+        <div id="qqQrBox" class="qr-code-box"></div>
+        <p>打开QQ扫码</p>
+    </div>
+    <button class="back-to-login-btn" onclick="backToLogin()">返回用户登录</button>
+</div>
+           
+
+    <!-- 答题小弹窗（登录） -->
+    <div class="mini-modal" id="verifyPop" style="display:none;">
+        <div class="close-btn mini-close" onclick="closeVerifyPop()">×</div>
+        <p class="verify-text">后陡门行李牌号码是</p>
+        <input id="answerInput" type="text" placeholder="请输入答案">
+        <button class="answer-submit-btn" onclick="checkAnswer()">确定</button>
+    </div>
+
+    <!-- 答题小弹窗（注册） -->
+    <div class="mini-modal" id="regVerifyPop" style="display:none;">
+        <div class="close-btn mini-close" onclick="closeRegVerifyPop()">×</div>
+        <p class="verify-text">后陡门行李牌号码是</p>
+        <input id="regAnswerInput" type="text" placeholder="请输入答案">
+        <button class="answer-submit-btn" onclick="checkRegAnswer()">确定</button>
+    </div>
+  
+
+    <script src="qr-code.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>

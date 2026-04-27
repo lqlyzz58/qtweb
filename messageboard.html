@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板</title>
+<link rel="stylesheet" href="/qtweb/messageboard.css">
+</head>
+
+<body>
+    <div class="header">
+          <img src="pages/logo.jpg" alt="Logo" class="logo"> <!-- 替换为您的logo图片URL -->  
+        
+          <a href="main.html" class="nav-link">首页</a> 
+            <a href="hdmstory.html" class="nav-link">勤天农学手册</a>    
+            <a href="farming.html" class="nav-link">勤天助农录</a>
+            <a href="impact.html" class="nav-link">影响与回响</a>  
+            <a href="messageboard.html" class="nav-link">土地的对话</a>  
+
+    </div>
+<!-- 音乐栏 -->
+<div class="grid-container">
+    <!-- 第一栏 -->
+    <div class="audio-item" onclick="toggleAudio(0)">
+        <img src="liuyanban/后陡门的夏.jpg" alt="后陡门的夏" class="audio-img">
+        <div class="tooltip">点一下！</div>
+      
+
+    </div>
+    <!-- 第二栏 -->
+    <div class="audio-item" onclick="toggleAudio(1)">
+        <img src="liuyanban/麦芒.jpg" alt="麦芒" class="audio-img">
+        <div class="tooltip">点一下！</div>
+    </div>
+    <!-- 第三栏 -->
+    <div class="audio-item" onclick="toggleAudio(2)">
+        <img src="liuyanban/果敢.jpg" alt="果敢" class="audio-img">
+        <div class="tooltip">点一下！</div>
+    </div>
+    <!-- 第四栏 -->
+    <div class="audio-item" onclick="toggleAudio(3)">
+        <img src="liuyanban/生来不让.jpg" alt="生来不让" class="audio-img">
+        <div class="tooltip">点一下！</div>
+    </div>
+    <!-- 第五栏 -->
+    <div class="audio-item" onclick="toggleAudio(4)">
+        <img src="liuyanban/我成为我的同时.jpg" alt="我成为我的同时" class="audio-img">
+        <div class="tooltip">点一下！</div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="audio0" src="liuyanban/十个勤天-后陡门的夏.mp3"></audio>
+    <audio id="audio1" src="liuyanban/十个勤天-麦芒.MP3"></audio>
+    <audio id="audio2" src="liuyanban/果敢.MP3"></audio>
+    <audio id="audio3" src="liuyanban/生来不让.MP3"></audio>
+    <audio id="audio4" src="liuyanban/我成为我的同时.MP3"></audio>
+</div>
+
+<!-- 留言板 -->
+    <div class="message-board">
+        <div class="message-form">
+            <textarea id="messageInput" placeholder="在此输入您的留言..."></textarea>
+            <button onclick="submitMessage()">提交留言</button>
+        </div>
+        <div class="messages" id="messagesContainer"> </div>
+
+    </div>
+
+    <footer>
+        <p style="font-size: larger;">十个勤天 做大做强</p>
+    </footer>
+
+    <script>
+        let messageCount = 0;
+
+        function submitMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const messagesContainer = document.getElementById('messagesContainer');
+
+            if (messageInput.value.trim() !== "") {
+                messageCount++;
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message');
+                newMessage.innerHTML = `<strong>${messageCount}楼:</strong> ${messageInput.value}`;
+                messagesContainer.appendChild(newMessage);
+                messageInput.value = ""; // 清空输入框
+            }
+        }
+
+        // 切换音频播放/暂停函数
+        function toggleAudio(index) {
+            // 暂停所有其他音频
+            for (let i = 0; i < 5; i++) {
+                if (i !== index) {
+                    const audio = document.getElementById(`audio${i}`);
+                    audio.pause();
+                }
+            }
+            // 切换当前音频的播放/暂停状态
+            const currentAudio = document.getElementById(`audio${index}`);
+            if (currentAudio.paused) {
+                currentAudio.play();
+            } else {
+                currentAudio.pause();
+            }
+        }
+
+        // 兼容原有函数（如需可删除，此处保留兼容）
+        function showSurpriseMessage() {
+            var tooltip = document.querySelector(".tooltip");
+            tooltip.style.visibility = "visible";
+            tooltip.style.opacity = "1";
+        }
+        function hideSurpriseMessage() {
+            var tooltip = document.querySelector(".tooltip");
+            tooltip.style.visibility = "hidden";
+            tooltip.style.opacity = "0";
+        }
+    </script>
+</body>
+</html>

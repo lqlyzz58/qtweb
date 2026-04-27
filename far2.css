@@ -1,0 +1,280 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 ;   /* 左右自动居中（核心！） */
+    padding: 0;  
+    font-family: Arial, sans-serif;  
+    background-color: #e8e9d9; /* 金色背景 */ 
+    color: #333;     /* 正文颜色 */
+}
+
+/* 顶部 header */
+.header {
+    height: 100px;
+    width: 100%;
+    background-color: #6c9e5c; /* 浅绿色头部背景 */ 
+    box-shadow: 0 2px 4px rgb(250, 249, 249); /* 添加阴影增加层次感 */   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    width: 105px;  
+    height: auto; /* 自动调整高度 */
+    border-radius: 15px; /* 圆角增加美观 */  
+    object-fit: cover;
+}
+
+/*导航标题字体设置*/
+.nav-link{
+    font-family: "微软雅黑", "PingFang SC", sans-serif;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #efefef;
+     font-size: 18px;
+}
+
+
+/* 二级导航栏 lister */
+.lister {
+    height: 60px; /* 要求高80px */
+    width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: #779956; /* 亮绿色背景 */
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.lister a {
+    text-decoration: none;
+    color: #fff; /* 字体颜色白色 */
+    font-size: 14px; /* 黑体20px */
+    font-weight: bold;
+}
+
+/* 你原有样式保留 */
+.section-title {
+    background-color: #aed686;
+    height: 40px;
+    width: 350px;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 40px;
+    border-radius: 10px;
+    margin: 0 auto 10px;
+    text-align: center;
+}
+.section {
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    border-radius: 10px;
+    width: 94%;
+}
+
+/* 以下是新增排版样式 */
+.title-1 {
+    font-family: "楷体", "KaiTi";
+    font-size: 25px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.title-2 {
+    font-size: 20px;
+    font-family: "微软雅黑", "Microsoft YaHei";
+    text-align: left;
+    margin: 12px 0 8px;
+}
+
+.title-3{
+    font-size: 18px;
+    font-family: "微软雅黑", "Microsoft YaHei";
+    text-align: left;
+    margin: 12px 0 8px;
+}
+.content {
+    font-size: 16px;
+    text-align: left;
+    text-indent: 2em; /* 首行空两格 */
+    line-height: 1.5; /* 改成1.5倍行间距 */
+    margin: 8px 0;
+    font-family: "SimSun", serif; /* 宋体 */
+  
+}
+/* 四个part的容器：水平排列 */
+.part-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* 单个part：大小比照片大一圈，更美观 */
+.part-item {
+    flex: 1;
+    background-color: #ffffff; /* 金色背景 */ 
+    border-radius: 12px;
+    /* 增大内边距，让part比照片大很多 */
+    padding: 30px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    /* 给part设置最小宽度，保证不会太小 */
+    min-width: 370px;
+}
+
+/* 照片外层容器：固定宽300px 高350px */
+.photo-box {
+    width: 370px;
+    height: 360px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 内部实际图片 固定 300px * 350px */
+.photo-box img {
+    width: 370px;
+    height: 360px;
+    object-fit: cover;
+}
+
+/* 标题 */
+.part-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 文字区域 */
+.text-box {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 15px;
+    font-family: "宋体", SimSun, serif;
+    font-size: 16px;
+    text-indent: 2em;
+    line-height: 1.6;
+    border-radius: 8px;
+}
+
+
+/* 图片容器：实现两张图并排 + 居中（样式1通用容器） */
+.img-wrap {
+  width: 100%;
+  margin: 30px 0;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 图片样式1：中规中矩（保留原样） */
+.img-wrap img {
+  width: 45%;
+  min-width: 280px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ====================== */
+/* 图片样式2：花式设计感（全新修改） */
+/* ====================== */
+.img-grap {
+  width: 100%;
+  margin: 20px 0;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* 容器增加一点设计感 */
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.img-grap img {
+  min-width: 280px;
+  height: auto;
+  /* 花式设计核心 */
+  border-radius: 18px; /* 大圆角更柔和 */
+  border: 4px solid #ffffff; /* 白色相框边框 */
+  box-shadow: 
+    0 4px 10px rgba(0,0,0,0.15),
+    0 10px 30px rgba(0,0,0,0.1); /* 双层阴影，层次感拉满 */
+  transition: all 0.3s ease; /* 平滑动画 */
+  position: relative;
+}
+
+/* 第一张图：轻微逆时针旋转 + 下沉 */
+.img-grap img:first-child {
+  transform: rotate(-2deg) translateY(5px);
+}
+
+/* 第二张图：轻微顺时针旋转 + 上浮 */
+.img-grap img:last-child {
+  transform: rotate(2deg) translateY(-5px);
+}
+
+/* hover 动效：鼠标放上去变正、放大、加深阴影 */
+.img-grap img:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  z-index: 10; /* 置顶显示 */
+}
+/* 图片样式3：img-trap 四张并列 + 点击放大特效 */
+/* ====================== */
+.img-trap {
+  width:100%;
+  margin: 20px 0;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.img-trap img {
+  width: 22%;
+  min-width: 210px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer; /* 鼠标悬浮变为手型，提示可点击 */
+  transition: transform 0.3s ease;
+}
+
+.img-trap img:hover {
+  transform: scale(1.03);
+}
+
+/* 点击放大核心样式 */
+.img-trap img:active {
+  transform: scale(1.8);
+  z-index: 999;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+
+
+footer {
+    background-color: rgba(174, 235, 179, 0.8);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0; /* 增加padding以适应内容 */
+    width: 100%;
+}

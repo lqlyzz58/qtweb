@@ -1,0 +1,157 @@
+body {
+  
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e5f2e8; /* 淡绿色背景 */
+}
+
+/* 顶部 header */
+.header {
+    height: 100px;
+    width: 100%;
+    background-color: #6c9e5c; /* 浅绿色头部背景 */ 
+    box-shadow: 0 2px 4px rgb(250, 249, 249); /* 添加阴影增加层次感 */   
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    width: 105px;  
+    height: auto; /* 自动调整高度 */
+    border-radius: 15px; /* 圆角增加美观 */  
+    object-fit: cover;
+}
+
+/*导航标题字体设置*/
+.nav-link{
+    font-family: "微软雅黑", "PingFang SC", sans-serif;
+    margin: 0 15px;
+    text-decoration: none;
+    color: #efefef;
+    font-size: 18px;
+}
+
+/* 5栏照片尺寸 */
+.grid-container {
+    display: flex;
+    justify-content: space-between; /* 均匀分布5栏 */
+    align-items: flex-start; /* 顶部对齐，避免高度不一致问题 */
+    padding: 3%;
+    width: 100%;
+    margin: 0 auto;
+    gap: 10px; /* 栏之间的间距 */
+    box-sizing: border-box; /* 防止padding导致宽度溢出 */
+}
+
+.audio-item {
+    position: relative; /* 用于tooltip定位 */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    flex: 1; /* 让5栏等分宽度 */
+    text-align: center;
+    min-width: 0; /* 解决flex子元素宽度溢出问题 */
+}
+
+.audio-img {
+    width: 440px;
+    height: 420px;
+    object-fit: cover; /* 保持图片比例，填充容器 */
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    /* 强制固定尺寸，避免图片拉伸/压缩 */
+    display: block;
+    margin: 0 auto;
+}
+
+.audio-item:hover {
+    transform: scale(1.02); /* 悬停轻微放大 */
+}
+
+.tooltip {
+    visibility: hidden;
+    width: 120px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 105%; /* 显示在图片上方 */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0s linear 0.3s;
+}
+
+.audio-item:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+}
+
+.message-board {
+    padding: 20px;
+    background-color: #fff; /* 白色背景增加层次感 */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+    margin: 20px auto;
+    border-radius: 10px;
+    width: 90%; /* 设置内容区宽度适应浏览器 */
+}
+
+.message-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.message-form textarea {
+    width: 100%;
+    height: 400px;
+    padding: 10px;
+    border: 2px solid #6c9e5c;
+    border-radius: 10px;
+    font-size: 20px;
+    resize: none;
+}
+
+.message-form button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #6c9e5c; /* 浅绿色背景 */
+    color: #fff;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.message-form button:hover {
+    background-color: #007bff;
+}
+
+.messages {
+    margin-top: 20px;
+}
+
+.message {
+    padding: 10px;
+    background-color: #f0f9f1;
+    border-left: 5px solid #a7d398;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+footer {
+    background-color: rgba(174, 235, 179, 0.8);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0; /* 增加padding以适应内容 */
+    width: 100%;
+    flex-shrink: 0; /* 防止footer缩小 */
+}
